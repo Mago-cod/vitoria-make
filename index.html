@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitória Make | Loja de Maquiagem</title>
+  <meta name="description" content="Kits, pós, sombras, batons e muito mais. Monte seu carrinho e finalize o pedido pelo WhatsApp." />
+  <meta name="theme-color" content="#c9827a" />
+  <meta property="og:title" content="Vitória Make | Loja de Maquiagem" />
+  <meta property="og:description" content="Monte seu carrinho e finalize pelo WhatsApp." />
+  <meta property="og:image" content="img/hero.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__logo"><em data-loja-nome></em><span data-loja-sufixo></span></div>
+    <span class="preloader__bar"></span>
+  </div>
+
+  <div class="demo-bar" id="demoBar" hidden>Loja em modo demonstração: produtos e preços ilustrativos.</div>
+
+  <div class="announce" aria-label="Avisos"><div class="announce__track" id="announce"></div></div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="Página inicial"><em data-loja-nome></em><span data-loja-sufixo></span></a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="#categorias">Categorias</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#como-comprar">Como comprar</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="icon-btn" id="searchBtn" aria-label="Buscar produtos">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Alternar tema claro/escuro">
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button type="button" class="icon-btn cart-btn" id="cartBtn" aria-label="Abrir carrinho">
+          <svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="blob blob--1" aria-hidden="true"></div>
+      <div class="blob blob--2" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow fade-in" data-loja-slogan></p>
+          <h1 class="hero__title">
+            <span class="line"><span>Maquiagem que</span></span>
+            <span class="line"><span>valoriza <em>você</em></span></span>
+          </h1>
+          <p class="hero__sub fade-in">Kits, pós, sombras, batons e acessórios das marcas que você já conhece. Escolha, monte seu carrinho e finalize pelo WhatsApp.</p>
+          <div class="hero__cta fade-in">
+            <a href="#produtos" class="btn magnetic">Comprar agora</a>
+            <a href="#categorias" class="btn btn--ghost magnetic">Ver categorias</a>
+          </div>
+        </div>
+        <div class="hero__media" id="heroMedia">
+          <div class="hero__img" data-depth="12"><img src="img/hero.jpg" alt="Produtos de maquiagem sobre cetim rosé" width="900" height="900" /></div>
+          <div class="hero__chip hero__chip--1" data-depth="28"><img src="img/batom.jpg" alt="" /><span>Batons<br/><strong>a partir de <b data-min="labios"></b></strong></span></div>
+          <div class="hero__chip hero__chip--2" data-depth="-22"><img src="img/sombra.jpg" alt="" /><span>Paletas<br/><strong>a partir de <b data-min="olhos"></b></strong></span></div>
+          <div class="hero__ring" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section class="section" id="categorias">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Categorias</p>
+          <h2 class="title">Compre por <em>categoria</em></h2>
+        </div>
+        <div class="cats" id="cats"></div>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section class="section section--alt" id="produtos">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Loja</p>
+          <h2 class="title">Nossos <em>produtos</em></h2>
+        </div>
+
+        <div class="toolbar reveal">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="searchInput" placeholder="Buscar produto ou marca" aria-label="Buscar produto ou marca" maxlength="60" />
+          </label>
+          <label class="sort">
+            <span class="sr-only">Ordenar</span>
+            <select id="sortSelect" aria-label="Ordenar produtos">
+              <option value="relevancia">Mais relevantes</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="az">Nome (A–Z)</option>
+            </select>
+          </label>
+        </div>
+        <div class="chips reveal" id="chips" role="tablist" aria-label="Filtrar por categoria"></div>
+
+        <p class="results" id="results" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden>
+          <p>Nenhum produto encontrado.</p>
+          <button type="button" class="btn btn--ghost btn--sm" id="clearFilters">Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO COMPRAR -->
+    <section class="section" id="como-comprar">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Simples e rápido</p>
+          <h2 class="title">Como <em>comprar</em></h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step__n">1</span><h3>Escolha</h3><p>Adicione ao carrinho os produtos, cores e quantidades que deseja.</p></li>
+          <li class="step reveal" style="--d:.1s"><span class="step__n">2</span><h3>Monte o pedido</h3><p>Informe seu nome, endereço e a forma de pagamento preferida.</p></li>
+          <li class="step reveal" style="--d:.2s"><span class="step__n">3</span><h3>Envie pelo WhatsApp</h3><p>O pedido chega pronto. Calculamos o frete e finalizamos com você por lá.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CTA Instagram -->
+    <section class="cta-band reveal" id="ctaInsta" hidden>
+      <div class="container cta-band__inner">
+        <div>
+          <h2 class="title title--light">Novidades toda semana</h2>
+          <p>Acompanhe lançamentos e promoções no Instagram.</p>
+        </div>
+        <a class="btn btn--light magnetic" id="instaLink" target="_blank" rel="noopener">Seguir no Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#inicio" class="logo"><em data-loja-nome></em><span data-loja-sufixo></span></a>
+        <p class="muted" data-loja-cidade></p>
+      </div>
+      <div class="footer__links" id="socialLinks"></div>
+      <p class="muted footer__copy">© <span id="year"></span> <span data-loja-full></span>. Pedidos finalizados pelo WhatsApp.</p>
+    </div>
+  </footer>
+
+  <!-- Barra do carrinho no celular -->
+  <button type="button" class="mobile-cart" id="mobileCart" hidden>
+    <span><b id="mcCount">0 itens</b> · <b id="mcTotal">R$ 0,00</b></span>
+    <span>Ver carrinho →</span>
+  </button>
+
+  <!-- Quick view -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="qvName">
+      <button type="button" class="modal__close" data-close aria-label="Fechar">×</button>
+      <div class="qv">
+        <div class="qv__img"><img id="qvImg" alt="" /></div>
+        <div class="qv__info">
+          <p class="qv__brand" id="qvBrand"></p>
+          <h3 id="qvName"></h3>
+          <div class="price" id="qvPrice"></div>
+          <p class="qv__desc" id="qvDesc"></p>
+          <div class="qv__variants" id="qvVariantsWrap">
+            <p class="qv__label">Cor / tom</p>
+            <div class="variants" id="qvVariants" role="radiogroup" aria-label="Cor ou tom"></div>
+          </div>
+          <div class="qv__row">
+            <div class="qty" aria-label="Quantidade">
+              <button type="button" id="qvMinus" aria-label="Diminuir">−</button>
+              <input id="qvQty" type="number" min="1" max="99" value="1" aria-label="Quantidade" />
+              <button type="button" id="qvPlus" aria-label="Aumentar">+</button>
+            </div>
+            <button type="button" class="btn btn--grow" id="qvAdd">Adicionar ao carrinho</button>
+          </div>
+          <p class="qv__msg" id="qvMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrinho / Checkout -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close-drawer></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer__head">
+        <button type="button" class="drawer__back" id="drawerBack" aria-label="Voltar ao carrinho" hidden>←</button>
+        <h2 id="drawerTitle">Seu carrinho</h2>
+        <button type="button" class="drawer__close" data-close-drawer aria-label="Fechar carrinho">×</button>
+      </header>
+      <div class="steps-bar"><span class="active" id="sb1">Carrinho</span><span id="sb2">Dados</span><span id="sb3">Enviado</span></div>
+
+      <!-- Etapa 1: carrinho -->
+      <div class="drawer__body" id="stepCart">
+        <ul class="cart-list" id="cartList"></ul>
+        <div class="cart-empty" id="cartEmpty">
+          <svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+          <p>Seu carrinho está vazio.</p>
+          <button type="button" class="btn btn--sm" data-close-drawer data-goto="#produtos">Ver produtos</button>
+        </div>
+      </div>
+
+      <!-- Etapa 2: dados -->
+      <form class="drawer__body form" id="stepForm" novalidate hidden>
+        <div class="field"><input id="cNome" name="nome" placeholder=" " maxlength="60" autocomplete="name" required /><label for="cNome">Nome completo *</label></div>
+        <fieldset class="toggle" id="entregaWrap">
+          <legend class="sr-only">Forma de recebimento</legend>
+          <label><input type="radio" name="entrega" value="Entrega" checked /> <span>Entrega</span></label>
+          <label><input type="radio" name="entrega" value="Retirada" /> <span>Retirada</span></label>
+        </fieldset>
+        <div id="addrFields">
+          <div class="field-row">
+            <div class="field"><input id="cCep" name="cep" placeholder=" " inputmode="numeric" maxlength="9" autocomplete="postal-code" /><label for="cCep">CEP *</label></div>
+            <div class="field"><input id="cNum" name="numero" placeholder=" " maxlength="10" /><label for="cNum">Número *</label></div>
+          </div>
+          <p class="hint" id="cepHint" aria-live="polite"></p>
+          <div class="field"><input id="cRua" name="rua" placeholder=" " maxlength="100" autocomplete="address-line1" /><label for="cRua">Rua *</label></div>
+          <div class="field"><input id="cComp" name="complemento" placeholder=" " maxlength="60" /><label for="cComp">Complemento</label></div>
+          <div class="field-row">
+            <div class="field"><input id="cBairro" name="bairro" placeholder=" " maxlength="60" /><label for="cBairro">Bairro *</label></div>
+            <div class="field"><input id="cCidade" name="cidade" placeholder=" " maxlength="60" /><label for="cCidade">Cidade / UF *</label></div>
+          </div>
+        </div>
+        <div class="field"><select id="cPag" name="pagamento" required><option value="" disabled selected></option></select><label for="cPag">Forma de pagamento *</label></div>
+        <div class="field"><textarea id="cObs" name="obs" rows="2" placeholder=" " maxlength="300"></textarea><label for="cObs">Observações</label></div>
+        <p class="form__msg" id="formMsg" role="alert"></p>
+      </form>
+
+      <!-- Etapa 3: sucesso -->
+      <div class="drawer__body success" id="stepDone" hidden>
+        <div class="success__icon"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div>
+        <h3>Pedido enviado!</h3>
+        <p>Seu pedido <b id="doneCode"></b> foi aberto no WhatsApp. É só enviar a mensagem: o frete e o pagamento serão combinados por lá.</p>
+        <a class="btn btn--ghost btn--sm" id="reopenWa" target="_blank" rel="noopener">Abrir WhatsApp novamente</a>
+        <button type="button" class="btn btn--sm" data-close-drawer>Continuar comprando</button>
+      </div>
+
+      <footer class="drawer__foot" id="drawerFoot">
+        <div class="sum"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+        <div class="sum sum--muted"><span>Frete</span><span>Calculado no WhatsApp</span></div>
+        <button type="button" class="btn btn--full" id="nextBtn">Continuar</button>
+      </footer>
+    </aside>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo">↑</button>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
